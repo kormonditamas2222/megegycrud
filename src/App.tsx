@@ -56,6 +56,27 @@ function App() {
 
     console.log(ujFelhasznalo)
   }
+
+  async function handleTorles(id: string) {
+    if (!confirm("Biztosnan törölni szeretnéd a felhasználót?")) {
+      return;
+    }
+    try {
+      const response = await fetch(`http://localhost:3000/users/${id}`, {
+        "method": "DELETE"
+      });
+      if (!response.ok) {
+        throw new Error("Hiba a törlésnél");
+      }
+      setUsers(elozo => elozo.filter(user => user.id != id));
+    }
+    catch (error) {
+      if (error instanceof Error) {
+        console.error(error);
+      }
+    }
+  }
+
   return (
     <>
       <div className="container">
@@ -73,6 +94,11 @@ function App() {
               <tr key={user.id}>
                 <td>{user.nev}</td>
                 <td>{user.osztaly}</td>
+                <td>
+                  <button className='btn btn-danger' onClick={() => handleTorles(user.id)}>
+                    ❌Törlés
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

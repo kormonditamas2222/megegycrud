@@ -3,26 +3,29 @@
     {
       "nev": "Gipsz Jakab",
       "osztaly": "12.B",
+      "kredit": 1000,
+      "tankoteles": true,
       "id": "15ELXqDXXJ8"
     },
     {
       "nev": "Jámbor János",
       "osztaly": "13.D",
+      "kredit": 50,
+      "tankoteles": false,
       "id": "N8eZYFhZA98"
     },
     {
       "nev": "Minta Áron",
       "osztaly": "11.A",
+      "kredit": 400,
+      "tankoteles": true,
       "id": "ySTOG5iuEHU"
-    },
-    {
-      "nev": "Fa Szilárd",
-      "osztaly": "13.E",
-      "id": "yGY6gUlhsJw"
     },
     {
       "nev": "Dózsa György",
       "osztaly": "13.E",
+      "kredit": 1482,
+      "tankoteles": false,
       "id": "SPgiXDeAqwk"
     }
   ],
