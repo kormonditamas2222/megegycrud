@@ -58,7 +58,7 @@ function App() {
   }
 
   async function handleTorles(id: string) {
-    if (!confirm("Biztosnan törölni szeretnéd a felhasználót?")) {
+    if (!confirm("Biztosan törölni szeretnéd a felhasználót?")) {
       return;
     }
     try {
@@ -77,6 +77,32 @@ function App() {
     }
   }
 
+  async function handleKredit(user: User) {
+    if (!confirm(`Biztosan szeretnéd növelni ${user.nev} kreditét?`)) {
+      return;
+    }
+    try {
+      const response = await fetch(`http://localhost:3000/users/${user.id}`, {
+        "method": "PATCH",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": JSON.stringify({kredit: user.kredit + 1000})
+      });
+      if (!response.ok) {
+        throw new Error("Hiba a kredit módosításnál");
+      }
+      setUsers(elozo => elozo.map(u => 
+        u.id === user.id ? {...u, kredit: user.kredit+1000} : u
+      ))
+    }
+    catch (error) {
+      if (error instanceof Error) {
+        console.error(error);
+      }
+    }
+  }
+
   return (
     <>
       <div className="container">
@@ -87,6 +113,9 @@ function App() {
             <tr>
               <th>Név</th>
               <th>Osztály</th>
+              <th>Kredit</th>
+              <th>Tanköteles?</th>
+              <th>Műveletek</th>
             </tr>
           </thead>
           <tbody>
@@ -94,9 +123,14 @@ function App() {
               <tr key={user.id}>
                 <td>{user.nev}</td>
                 <td>{user.osztaly}</td>
+                <td>{user.kredit}</td>
+                <td>{user.tankoteles ? "✅" : "❌"}</td>
                 <td>
                   <button className='btn btn-danger' onClick={() => handleTorles(user.id)}>
                     ❌Törlés
+                  </button>
+                  <button className='btn btn-primary' onClick={() => handleKredit(user)}>
+                    +1000
                   </button>
                 </td>
               </tr>
