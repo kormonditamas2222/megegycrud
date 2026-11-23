@@ -3,21 +3,21 @@
     {
       "nev": "Gipsz Jakab",
       "osztaly": "12.B",
-      "kredit": 2000,
+      "kredit": 1000,
       "tankoteles": true,
       "id": "15ELXqDXXJ8"
     },
     {
       "nev": "Jámbor János",
       "osztaly": "13.D",
-      "kredit": 1050,
+      "kredit": 200,
       "tankoteles": false,
       "id": "N8eZYFhZA98"
     },
     {
       "nev": "Dózsa György",
       "osztaly": "13.E",
-      "kredit": 1482,
+      "kredit": 5000,
       "tankoteles": false,
       "id": "SPgiXDeAqwk"
     }
